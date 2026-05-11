@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Business Template</title>
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* The dark grey-blue background outside the main container */
+            background-color: #8f989e;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: #4a5b68;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 20px 10px;
+        }
+
+        /* Main Wrapper */
+        .site-wrapper {
+            background-color: #f2f4f6; /* Very light grey off-white */
+            width: 100%;
+            max-width: 980px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+            /* A subtle gradient overlay on the main body to mimic the lighting in the image */
+            background-image: linear-gradient(to bottom, #f9fbfd 0%, #edf0f2 100%);
+        }
+
+        /* --- Header Section --- */
+        .site-header {
+            position: relative;
+            height: 220px;
+            background-color: #e4e8eb;
+            border-bottom: 1px solid #b8c0c6;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-left: 40px;
+            /* Recreating the abstract background pattern using CSS gradients */
+            background-image: 
+                /* Center white glow */
+                radial-gradient(circle at 30% 50%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%),
+                /* Subtle horizontal lines */
+                repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(255,255,255,0.3) 2px, rgba(255,255,255,0.3) 4px),
+                /* The main grey gradient */
+                linear-gradient(135deg, #fdfdfd 0%, #e0e5e9 40%, #c4cbd0 100%);
+        }
+
+        /* The "globe/grid" abstract effect on the right */
+        .header-bg-effect {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            opacity: 0.15;
+            /* Creating a curved grid-like illusion */
+            background-image: 
+                radial-gradient(circle at 100% 50%, transparent 40%, #000 41%, #000 42%, transparent 43%),
+                radial-gradient(circle at 100% 50%, transparent 50%, #000 51%, #000 52%, transparent 53%),
+                radial-gradient(circle at 100% 50%, transparent 60%, #000 61%, #000 62%, transparent 63%),
+                linear-gradient(to right, transparent 0%, #000 1%, transparent 2%),
+                linear-gradient(to right, transparent 20%, #000 21%, transparent 22%),
+                linear-gradient(to right, transparent 40%, #000 41%, transparent 42%);
+            background-size: 100px 100px;
+            transform: perspective(500px) rotateY(-20deg);
+            pointer-events: none;
+        }
+
+        /* Logo Composition (CSS Art) */
+        .logo-container {
+            position: relative;
+            width: 140px;
+            height: 120px;
+            margin-right: 20px;
+            z-index: 2;
+        }
+
+        .logo-box {
+            position: absolute;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .box-cyan-main { width: 65px; height: 65px; background: #00aeef; bottom: 10px; left: 35px; display: flex; justify-content: center; align-items: center; border: 2px solid white;}
+        .box-orange { width: 35px; height: 35px; background: #f39c12; top: 15px; left: 45px; border: 1px solid white;}
+        .box-green { width: 45px; height: 45px; background: #8bc34a; top: 25px; left: 85px; border: 1px solid white;}
+        .box-red { width: 18px; height: 18px; background: #e74c3c; top: 60px; left: 10px; border: 1px solid white;}
+        .box-pink { width: 25px; height: 25px; background: #e91e63; bottom: 20px; left: 5px; border: 1px solid white;}
+        .box-blue-border { width: 22px; height: 22px; border: 3px solid #00aeef; background: transparent; top: 75px; left: 105px; box-shadow: none; }
+        .box-cyan-small { width: 15px; height: 15px; background: #00bcd4; bottom: 5px; left: 110px; border: 1px solid white;}
+
+        /* Hand Cursor inside logo */
+        .cursor-icon {
+            width: 30px;
+            height: 40px;
+            fill: white;
+            filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.3));
+        }
+
+        .site-title-area {
+            z-index: 2;
+        }
+
+        .site-title {
+            font-size: 34px;
+            color: #111;
+            font-weight: bold;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+        }
+
+        .site-slogan {
+            font-size: 15px;
+            color: #444;
+            font-style: italic;
+        }
+
+        /* --- Navigation Bar --- */
+        .main-nav {
+            background-color: #f4f6f7;
+            border-bottom: 1px solid #c9ced2;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .main-nav li {
+            display: inline-block;
+            /* Creating the dotted separator between items */
+            border-right: 1px dotted #9ea8b0;
+            padding: 0 25px;
+            line-height: 1;
+        }
+
+        .main-nav li:last-child {
+            border-right: none;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #2c4c68;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .main-nav a:hover {
+            text-decoration: underline;
+            color: #1a3044;
+        }
+
+        /* --- Content Layout --- */
+        .content-wrapper {
+            display: flex;
+            padding: 30px 40px;
+            gap: 40px;
+        }
+
+        /* --- Left Sidebar --- */
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        .widget {
+            margin-bottom: 30px;
+        }
+
+        .widget-title {
+            color: #214159;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-pencil {
+            width: 14px;
+            height: 14px;
+            fill: #e67e22; /* Orange pencil color */
+            transform: rotate(45deg);
+        }
+
+        .widget-content-box {
+            border: 1px solid #c2c9ce;
+            background-color: #f1f3f5;
+            padding: 12px;
+        }
+
+        /* Sidebar Menu */
+        .side-menu {
+            list-style: none;
+        }
+
+        .side-menu li {
+            border-bottom: 1px dotted #b0b8be;
+        }
+
+        .side-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .side-menu a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            text-decoration: none;
+            color: #556673;
+            font-size: 14px;
+        }
+
+        .side-menu a:hover {
+            text-decoration: underline;
+            color: #2c4c68;
+        }
+
+        .icon-grid {
+            width: 12px;
+            height: 12px;
+            fill: #8f9aa3;
+        }
+
+        /* Sidebar Text Block */
+        .text-block-content p {
+            font-size: 13px;
+            color: #3b5061;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .text-block-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Main Content Area --- */
+        .main-content {
+            flex-grow: 1;
+        }
+
+        .main-content h2 {
+            color: #1f4a6e;
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .main-content p {
+            font-size: 14px;
+            color: #405769;
+            margin-bottom: 15px;
+            text-align: justify; /* Matches the neat block-look of old templates */
+        }
+
+        .read-more-link {
+            color: #48783d; /* Greenish link */
+            text-decoration: underline;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .read-more-link:hover {
+            color: #2d5025;
+        }
+
+        .content-divider {
+            border: 0;
+            border-top: 1px solid #d4d9dd;
+            margin: 20px 0;
+        }
+
+        .content-list {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+
+        .content-list li {
+            font-size: 13px;
+            color: #405769;
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+
+        /* --- Footer --- */
+        .site-footer {
+            border-top: 1px solid #c8d0d5;
+            padding: 25px 0 40px 0;
+            text-align: center;
+            font-size: 12px;
+            color: #556673;
+            margin: 0 40px; /* Aligns border with content padding */
+        }
+
+        /* --- Responsive Adjustments (Preserving the look as much as possible) --- */
+        @media (max-width: 800px) {
+            .content-wrapper {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .main-nav li {
+                padding: 5px 15px;
+                border-right: none; /* remove separators on small screens to avoid mess */
+                display: block;
+                border-bottom: 1px dotted #ccc;
+            }
+            .main-nav li:last-child {
+                border-bottom: none;
+            }
+            .logo-container {
+                transform: scale(0.8);
+                margin-right: 0;
+            }
+            .site-header {
+                padding-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-wrapper">
+        <!-- Header -->
+        <header class="site-header">
+            <div class="header-bg-effect"></div>
+            
+            <div class="logo-container">
+                <div class="logo-box box-orange"></div>
+                <div class="logo-box box-green"></div>
+                <div class="logo-box box-red"></div>
+                <div class="logo-box box-pink"></div>
+                <div class="logo-box box-blue-border"></div>
+                <div class="logo-box box-cyan-small"></div>
+                
+                <!-- Main Cyan Box with Hand Cursor SVG -->
+                <div class="logo-box box-cyan-main">
+                    <svg class="cursor-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.08,10.86c-0.45,0-0.81-0.36-0.81-0.81V2.81C9.27,1.81,8.46,1,7.46,1S5.65,1.81,5.65,2.81v10.59l-1.34-1.34 c-0.78-0.78-2.05-0.78-2.83,0l-0.01,0.01c-0.78,0.78-0.78,2.05,0,2.83l5.5,5.5c1.47,1.47,3.46,2.29,5.54,2.29h1.16 c2.94,0,5.43-2.12,5.92-5.02l0.87-5.18c0.16-0.96-0.61-1.81-1.58-1.78l-4.48,0.12c-0.56,0.01-1-0.43-1.02-0.98 c-0.01-0.53,0.41-0.98,0.95-1l3.52-0.12c1.07-0.04,1.88-0.96,1.78-2.03c-0.09-0.94-0.88-1.68-1.83-1.68h-1.67 c-0.45,0-0.81-0.36-0.81-0.81s0.36-0.81,0.81-0.81h0.22c1.07,0,1.93-0.87,1.93-1.93s-0.87-1.93-1.93-1.93h-2.1 c-0.45,0-0.81-0.36-0.81-0.81s0.36-0.81,0.81-0.81h0.45c1.07,0,1.93-0.87,1.93-1.93s-0.87-1.93-1.93-1.93S15.65,1.9,14.58,1.9h-3.69 C10.45,1.9,10.08,2.26,10.08,2.71v8.15z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="site-title-area">
+                <h1 class="site-title">Enter Site Title</h1>
+                <p class="site-slogan">Enter Site Slogan</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">home</a></li>
+                <li><a href="#">contact</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">products</a></li>
+                <li><a href="#">clients</a></li>
+                <li><a href="#">about</a></li>
+                <li><a href="#">resources</a></li>
+                <li><a href="#">extra</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="content-wrapper">
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                
+                <!-- Main Menu Widget -->
+                <div class="widget">
+                    <h2 class="widget-title">
+                        <!-- Orange Pencil Icon SVG -->
+                        <svg class="icon-pencil" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                        </svg>
+                        Main menu
+                    </h2>
+                    <div class="widget-content-box">
+                        <ul class="side-menu">
+                            <!-- Repeating menu items with Grid icon -->
+                            <li><a href="#">
+                                <svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/>
+                                    <rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/>
+                                    <rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/>
+                                </svg>
+                                Main Menu 1</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 2</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 3</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 4</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 5</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 6</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 7</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 8</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 9</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 10</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 11</a></li>
+                            <li><a href="#"><svg class="icon-grid" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="3" height="3"/><rect x="6" y="1" width="3" height="3"/><rect x="11" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/><rect x="6" y="6" width="3" height="3"/><rect x="11" y="6" width="3" height="3"/><rect x="1" y="11" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/></svg> Main Menu 12</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Text Block Widget -->
+                <div class="widget">
+                    <h2 class="widget-title">
+                        <svg class="icon-pencil" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                        </svg>
+                        block
+                    </h2>
+                    <div class="widget-content-box text-block-content">
+                        <p>enter block content here.....</p>
+                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quae explicabo aliquam eum molestiae? Nesciunt nisi voluptatibus perferendis laboriosam ducimus quisquam</p>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <h2>Gallery</h2>
+                
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic porro maxime neque iste incidunt quaerat, omnis voluptates nihil in distinctio commodi. Dicta vitae molestiae delectus autem odit a assumenda dolorum temporibus ad, voluptate cum nemo aperiam, fuga nobis ullam pariatur dolores? Temporibus eveniet impedit eaque aut reiciendis consequatur optio possimus, molestiae voluptatum. Ullam illum ex corporis, volsit, amet consectetur adipisicing elit. Blanditiis fuga veritatis voluptas incidunt! Quidem obcaecati odit, amet earum, aspernatur omnis ratione quaerat dolor vitae velit alias itaque magnam. Assumenda, omnis? Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, esse. Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                
+                <a href="#" class="read-more-link">Read more</a>
+                
+                <hr class="content-divider">
+                
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi aliquam, omnis quod odio pariatur natus incidunt ipsa eaque veritatis, facilis officiis esse voluptate ullam illum voluptatum error doloremque expedita nesciunt hic quam deserunt deleniti quae laboriosam? Laboriosam nisi quos magnam iure debitis error nihil voluptas! Nulla, ex esse alias hic nisi molestiae voluptate aperiam explicabo nostrum excepturi sapiente culpa earum cupiditate, veritatis iusto nemo omnis libero eos cumque tempore ab eveniet totam commodi minus. Blanditiis dicta qui eos saepe! Dicta? Lorem ipsum dolor sit amtatibus cum dolorem nemo, similique magni a ducimus qui at provident Lorem ipsum dolor sit amet consectetur adipisicing</p>
+                
+                <ul class="content-list">
+                    <li>lorem ipsum dolor, sit amet consectetur adipisicing elit. Perspiciatis fugiat, molestiae</li>
+                    <li>lorem ipsum dolor, sit amet consectetur adipisicing elit.</li>
+                    <li>lorem ipsum dolor, sit amet consectetur adipisicing elit. Optio!</li>
+                    <li>lorem ipsum dolor, sit amet consectetur adipisicing elit. Numquam, quod ex!</li>
+                    <li>lorem, ipsum dolor sit amet consectetur adipisicing.</li>
+                    <li>lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis, excepturi!</li>
+                </ul>
+                
+            </main>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>Copyright &copy; 2023. Designed by Miss Don't Know</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
